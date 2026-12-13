@@ -3,7 +3,7 @@ name: fiction-lint
 description: Read-only prose linter for fiction drafts. Runs a zero-dependency Python scanner + editorial pass to catch word clusters, cross-chapter echoes, clichés, and AI tics with exact line numbers—protecting character voice and never editing your files. Use when auditing chapters or scenes for prose polish.
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   category: "writing"
   tags: "fiction, prose, editing, lint"
 ---
@@ -15,7 +15,8 @@ Audit fiction drafts for repetitive descriptors, workhorse-word clusters, clich�
 ## Core Rules
 - **Report-Only:** Never edit manuscript, outline, reference, or agent skill/configuration files during this audit. Present findings in chat (or in a separate report artifact if requested). *(Only write `<project_root>/.fiction-lint.json` when the author explicitly asks to set up, configure, or reset `fiction-lint` defaults.)*
 - **Honor Project Rules & Voice (Permission to Be Uncertain):** Obey any active workspace rules (such as spoiler/folder quarantines or house style guides) and protect deliberate character voice, dialect, and POV motifs. When a hit could plausibly be intentional voice, irony, or motif rather than a mistake, do not assert it as a definite error; include a brief *"Check intent"* note or route it to **Protected / Intentionally Kept**.
-- **Grounded Fixes, Not Thesaurus Soup:** Prefer **cutting**, **folding into physical action/sensory detail**, or **rephrasing plainly**—never swap in purple prose or obscure synonyms.
+- **Grounded Fixes, Not Thesaurus Soup (Protect Human Cadence):** Prefer **cutting**, **folding into physical action/sensory detail**, or **rephrasing plainly**—never swap in purple prose or obscure synonyms. Before flagging or cutting small conversational words (`just`, `all just`, `anyway`, `still` as in *"it's still"* / *"they still"*, `again`, `even`), apply the **inner-voice test**: **cut** a word or phrase if it explains something the reader already understands, or reassures them about the character or the writing; **keep** it if it changes the tone or the pacing, weights the beat before a turn, or sounds like the character thinking (*if you can hear the POV character saying it in their head, it's doing its job*). Only flag such words when one echoes distractingly inside the same sentence or tight paragraph, and preserve them when crafting fixes.
+- **No Grading on a Curve (Clean Pass Is Valid):** A clean pass (`0 flags`) is a good outcome. Once deterministic scanner hits are cleared, do not lower your editorial bar in Section 6 to hunt for subjective taste nitpicks just to fill out a report. When asked to *"verify my fixes"* after an earlier pass, check only the edited passages (via read-only `git diff` if available, or the spots the author names) and their immediate transitions rather than re-auditing the whole chapter.
 
 ## Optional Setup / Reset Mode
 If the author asks to **set up**, **configure**, or **reset** `fiction-lint`: ask 3 brief plain-English questions—(1) primary genre(s) from `references/optional/`, (2) flag all em-dashes (`no_em_dash`: yes/no), and (3) custom `cluster_window` (default `160`; `80` for children's) or `voice_guide` path—then run `python <skill_dir>/scripts/scan_prose.py --init --force ...` (or write `.fiction-lint.json` directly). Never interrupt a normal lint request with a setup wizard; if `Config Loaded: none` appears on a normal run, simply add a one-line footer tip noting they can say *"set up `fiction-lint`"* anytime to save project defaults.

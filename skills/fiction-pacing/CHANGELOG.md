@@ -2,6 +2,12 @@
 
 All notable changes to `fiction-pacing` are documented in this file.
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+- **Protect Human Cadence via the Inner-Voice Test (`SKILL.md`, `references/examples.md`):** Added an explicit **inner-voice test** under Core Operating Rule 5 for conversational/weight words (`just`, `all just`, `anyway`, `still`, `again`, `even`)—cut if a word explains what the reader already understands or reassures them about the character or the writing; keep if it changes tone or pacing, weights a turn, or sounds like the POV character thinking in their head—plus replaced the `"just numbers on a ledger"` sample phrase in Lens 1 and added Example 7.
+- **Anti-Nitpick Severity Gate & Verify-Only Re-Check Mode (`SKILL.md`):** Added Core Operating Rule 6 establishing that a clean pass (`0 flags`) is a valid outcome (no grading on a curve), suppressing `Low` taste-level flags by default unless the author asks for a deep/line-level polish pass, and adding a scoped **Verify-Only Re-Check Mode** (via read-only `git diff` or author-named passages) so follow-up checks verify edited spots without re-auditing the whole chapter.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

@@ -8,6 +8,8 @@
 - steely
 - grizzled
 - hollow-eyed
+- a single / a lone / a solitary
+- a moment later / for a moment / a moment
 
 ## 2. Workhorse Words (Flag when clustered closely in prose words)
 - looked / look / looking
@@ -23,7 +25,7 @@
 - let out a breath (she/he/they) didn't know (she/he/they) was holding
 - deafening silence
 - knuckles turned white / white knuckles
-- a beat passed / a beat. / hung in the air
+- a beat passed / a beat. / a (single/brief/short/long) beat / hung in the air
 - eyes narrowed / jaw clenched
 - sent a chill down (her/his/their) spine
 - blood ran cold
@@ -46,6 +48,7 @@
 
 ## 5. Protected Motifs & Voice Anchors (Do Not Flag)
 - Intentional recurring sensory motifs, character verbal habits, or thematic callbacks anchored in the project's character voice guide, style sheet, or scene outline.
+- **Human Cadence & Weight Words (Inner-Voice Test):** Colloquial particles and rhythm/emphasis words (`just`, `all just`, `anyway`, `still` as in *"it's still"* / *"they still"*, `again`, `even`). **Cut** if a word explains something the reader already understands, or reassures them about the character or the writing; **keep** if it changes the tone or the pacing, weights a turn after a comma, or sounds like the character thinking (*if you can hear the POV character saying it in their head, it's doing its job*). Only note them when a single word echoes distractingly inside the same sentence or tight paragraph.
 
 ## 6. Dialogue, Rhythm & Structural Snags (Editorial Pass)
 
@@ -61,6 +64,7 @@
 - **Staccato Fragmentation & Cadence Monotony:** Chaining choppy fragments for manufactured drama (*"He stopped. Looked down. Swallowed."*) or falling into identical sentence lengths across consecutive paragraphs. *(Fix: vary sentence rhythm naturally; reserve short fragments for genuine shock, interrupted thought, or clipped comms).*
 - **Staged Punctuation:** Overusing em-dashes, colons, or one-line paragraphs as recurring rhythmic punchlines. *(Fix: rely on plain periods and commas for normal flow; save em-dash pivots and isolated one-liners for beats that earn the pause).*
 - **Self-Answered Questions & Punchline-Every-Paragraph Cadence:** Using rhetorical Q&A ping-pong in narration (*"Could the seal hold? Not at four bar."*) or ending 3+ consecutive mid-scene paragraphs with clipped punchlines. *(Fix: turn self-answered questions into direct perception or leave genuine uncertainty unanswered; save punchy landings for earned scene turns).*
+- **Opener Monotony:** 3+ consecutive paragraphs that open with an article + noun phrase and no character or verb up front (*"A single..."*, *"A faint..."*, *"A yellow..."*). *(Fix: lead one or two of them with the POV character or an action verb.)*
 
 ### Lazy Syntax Shortcuts
 - **False Agency:** Letting abstract nouns or inanimate objects perform human verbs (*"the silence demanded an answer," "the corridor offered no comfort," "a realization settled over him"*). *(Fix: put a human actor or concrete physical cause in the subject slot; protect literal physical/mechanical actions like a relay tripping or a door latching).*

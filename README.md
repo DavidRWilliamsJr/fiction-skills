@@ -21,8 +21,8 @@ npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
 
 | Skill | Version | Zoom Level | What It Catches | Docs |
 |---|---|---|---|---|
-| **`fiction-pacing`** | `0.1.0` | Scene / beat / paragraph (macro flow) | Double-delivery narrator echoes, backstory stalls, exposition vs. description balance, spatial POV slips, and premature mystery-solving | [README](skills/fiction-pacing/README.md) · [SKILL](skills/fiction-pacing/SKILL.md) |
-| **`fiction-lint`** | `0.6.0` | Word / sentence (micro polish) | Repeated descriptors, close workhorse-word clusters, cross-chapter echoes, clichés, AI phrase tics, em-dashes, and stray export artifacts (`\!`, `\|`) | [README](skills/fiction-lint/README.md) · [SKILL](skills/fiction-lint/SKILL.md) |
+| **`fiction-pacing`** | `0.1.1` | Scene / beat / paragraph (macro flow) | Double-delivery narrator echoes, backstory stalls, exposition vs. description balance, spatial POV slips, and premature mystery-solving | [README](skills/fiction-pacing/README.md) · [SKILL](skills/fiction-pacing/SKILL.md) |
+| **`fiction-lint`** | `0.7.0` | Word / sentence (micro polish) | Repeated descriptors, close workhorse-word clusters, cross-chapter echoes, clichés, AI phrase tics, em-dashes, and stray export artifacts (`\!`, `\|`) | [README](skills/fiction-lint/README.md) · [SKILL](skills/fiction-lint/SKILL.md) |
 
 ---
 

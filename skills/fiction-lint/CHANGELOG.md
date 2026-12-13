@@ -2,6 +2,17 @@
 
 All notable changes to `fiction-lint` are documented in this file.
 
+## [0.7.0] - 2026-12-13
+
+### Added
+- **Repeated `a single` & `a moment` Tracking (`references/watchlist-core.md`):** Added `a single / a lone / a solitary` and `a moment later / for a moment / a moment` to Section 1 (Distinctive Descriptors) so 1 earned use passes cleanly while 2+ occurrences anywhere in a chapter (sentence-opening or mid-sentence) are flagged.
+- **Expanded Beat Cliché Matching (`references/watchlist-core.md`):** Widened Section 3's `a beat.` cliché entry to also catch `a (single/brief/short/long) beat`.
+- **Opener Monotony Check (`references/watchlist-core.md`):** Added **Opener Monotony** to Section 6 (Pacing & Rhythm Snags) to flag 3+ consecutive paragraphs opening with an article + noun phrase and no character or verb up front.
+
+### Changed
+- **Protect Human Cadence via the Inner-Voice Test (`SKILL.md`, `references/watchlist-core.md`, `references/examples.md`):** Added an explicit **inner-voice test** for small conversational/weight words (`just`, `all just`, `anyway`, `still`, `again`, `even`): cut a word if it explains something the reader already understands or reassures them about the character or the writing; keep it if it changes the tone or pacing, weights a turn, or sounds like the POV character thinking in their head (plus Example 8).
+- **No Grading on a Curve & Verify-Only Re-Checks (`SKILL.md`):** Added a Core Rule establishing that a clean pass (`0 flags`) is a valid outcome—preventing Section 6 editorial threshold drift on clean second passes—and scoping *"verify my fixes"* requests to edited passages and their immediate transitions.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added

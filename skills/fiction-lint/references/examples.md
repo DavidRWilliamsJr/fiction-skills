@@ -91,3 +91,15 @@ Use these examples to keep suggested fixes grounded, plain, and voice-preserving
 > The exterior floodlamp threw his own helmet reflection back across the glass, blotting out everything past ten meters. On his suit display, the hull-proximity gauge ticked down two centimeters, then froze.
 
 *Why it works:* Cuts named dread and void/abyss clichés in favor of a concrete visual obstruction and an incomplete, unnerving instrument read.
+
+---
+
+## 8. Protected / Do Not Strip (Human Cadence & the Inner-Voice Test)
+
+**Draft (Keep As-Is):**
+> Maren closed the ledger. Spare axles, the winter grain, even the harness leather meant for the spring caravan had all just been tally marks on a slate, and now the storm had turned every line into a funeral. They were still two days from the pass, anyway.
+
+**Over-Sanitized "Clean" Edit (Avoid):**
+> Maren closed the ledger. Spare axles, winter grain, and harness leather meant for the spring caravan had been tally marks on a slate; the storm turned every line into a funeral. They were two days from the pass.
+
+*Why the original stays:* Apply the inner-voice test—words like `the`, `even`, `all just`, `still`, and `anyway` aren't explaining something the reader already understands or reassuring them about the character or the writing. They change the tone and pacing, build rhythmic weight before the comma so the turn lands harder, and sound like Maren thinking in her head. Route to **Protected / Intentionally Kept** rather than trimming for a "cleaner" sentence.

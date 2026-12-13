@@ -124,3 +124,20 @@ Use these examples to calibrate audit recommendations across genres. Every sampl
 - "Surely treated oak was supposed to dry pale in the sun" is free indirect rationalization from a non-expert POV, not narrator editorializing. It plants her flawed report for a later payoff.
 - Route to **Cleared / Kept on Purpose**. Do not recommend `Cut Echo` or `Compress`.
 
+---
+
+## 7. Cleared / Kept on Purpose (Human Cadence & the Inner-Voice Test)
+
+**Draft Passage (Drama / Adventure):**
+> Maren closed the ledger. Spare axles, the winter grain, even the harness leather meant for the spring caravan had all just been tally marks on a slate, and now the storm had turned every line into a funeral. They were still two days from the pass, anyway, and the mules were balking again.
+
+**Protected Canon Constants & Plants:**
+- POV & action: `Maren` closing the ledger
+- Lost cargo categories: `spare axles`, `winter grain`, `harness leather` for the `spring caravan`
+- Distance remaining: `two days from the pass`
+- Escalating hazard: mules balking again in the storm
+
+**Diagnosis & Recommendation (`Keep`, Severity: none):**
+- Apply the inner-voice test: words like `the`, `even`, `all just`, `still`, `anyway`, and `again` do not explain something the reader already understands or reassure them about the character or the writing. They change the tone and pacing, build rhythmic weight before the comma so the emotional turn lands harder, and sound like Maren thinking in her head.
+- Stripping them to make a "cleaner" grammatical skeleton would drain humanity from the beat. Route to **Cleared / Kept on Purpose** and do not recommend `Compress`.
+
