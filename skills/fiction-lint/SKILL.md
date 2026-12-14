@@ -1,6 +1,6 @@
 ---
 name: fiction-lint
-description: Read-only prose linter for fiction drafts. Runs a zero-dependency Python scanner + editorial pass to catch word clusters, cross-chapter echoes, clichés, and AI tics with exact line numbers—protecting character voice and never editing your files. Use when auditing chapters or scenes for prose polish.
+description: Read-only prose linter for fiction drafts. Runs a zero-dependency Python scanner + editorial pass to catch word clusters, cross-chapter echoes, clichés, and AI tics with exact line numbers, protecting character voice and never editing your files. Use when auditing chapters or scenes for prose polish.
 license: MIT
 metadata:
   version: "0.7.0"
@@ -10,7 +10,7 @@ metadata:
 
 # Fiction Lint
 
-Audit fiction drafts for repetitive descriptors, workhorse-word clusters, clichés, dialogue shortcuts, structural snags, and AI prose tics—combining deterministic script counts with voice-aware editorial judgment.
+Audit fiction drafts for repetitive descriptors, workhorse-word clusters, clichés, dialogue shortcuts, structural snags, and AI prose tics, combining deterministic script counts with voice-aware editorial judgment.
 
 ## Core Rules
 - **Report-Only:** Never edit manuscript, outline, reference, or agent skill/configuration files during this audit. Present findings in chat (or in a separate report artifact if requested). *(Only write `<project_root>/.fiction-lint.json` when the author explicitly asks to set up, configure, or reset `fiction-lint` defaults.)*

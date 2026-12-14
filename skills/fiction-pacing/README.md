@@ -1,6 +1,13 @@
 # Fiction Pacing
 
-**A read-only pacing and detail-calibration audit for fiction drafts** — a zero-dependency Python scanner plus an editorial pass that diagnoses when crisp exposition works better than sensory description (and vice versa), catches narrator double-delivery echoes, and protects canon constants and foreshadowing plants without ever editing your files.
+**A read-only pacing and detail-calibration audit for fiction drafts.** Pairs a zero-dependency Python scanner with an editorial pass that diagnoses when crisp exposition works better than sensory description (and vice versa), catches narrator double-delivery echoes, and protects canon constants and foreshadowing plants without ever editing your files.
+
+**Good to Know / Limitations:**
+- **Plain text only (`.md` or `.txt`):** Does not read `.docx`, `.pdf`, or `.rtf` files directly. Export or paste one chapter as Markdown or plain text.
+- **One chapter at a time (best under ~6,000 words):** Built for chapter- or scene-level audits, not full-novel single-pass dumps.
+- **Strictly read-only (diagnosis only):** Never edits your files and does not generate rewritten prose unless you explicitly ask for a sample rewrite. *(Makes no file writes and no network requests.)*
+- **Requires Python 3.9+ (standard library only):** No `pip install` or external packages needed, and the deterministic scanner runs via Python.
+- **English prose:** Patterns and echo heuristics are tuned for English fiction drafts.
 
 ```bash
 npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-pacing

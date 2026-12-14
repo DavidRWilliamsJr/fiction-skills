@@ -1,8 +1,16 @@
 # Fiction Lint
 
-**A lint trap for fiction drafts**—catches the stray fuzz (repeated descriptors, close word clusters, clichés, and AI tics) before it snags your reader, without touching the fabric of your manuscript.
+**A lint trap for fiction drafts** that catches the stray fuzz (repeated descriptors, close word clusters, clichés, and AI tics) before it snags your reader, without touching the fabric of your manuscript.
 
 `fiction-lint` pairs a **zero-dependency Python scanner** (`scripts/scan_prose.py`) with a **voice-aware editorial pass**, and **never modifies your manuscript files**.
+
+**Good to Know / Limitations:**
+- **Plain text only (`.md` or `.txt`):** Rejects `.docx`, `.pdf`, and other binary formats. Export or paste one chapter as Markdown or plain text.
+- **One chapter at a time (best under ~6,000 words):** Designed for single-chapter audits (plus optional adjacent chapters for cross-chapter echo checks), not full manuscripts in one shot.
+- **Strictly read-only on your manuscript:** Reports issues with line numbers and grounded fix options, and never edits your draft or reference files. *(Write permission is only used if you explicitly ask to save optional `.fiction-lint.json` project defaults; the skill makes no network requests.)*
+- **Requires Python 3.9+ (standard library only):** Zero external dependencies, and the deterministic scanner runs via Python.
+- **Not a grammar or spellchecker:** Focuses on prose polish (word clusters, repeated descriptors, clichés, AI tics, and rhythm snags) rather than basic spelling or punctuation mechanics.
+- **English prose:** Watchlists and optional genre packs are tuned for English fiction.
 
 ```bash
 npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
