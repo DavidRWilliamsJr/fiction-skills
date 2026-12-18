@@ -141,3 +141,51 @@ Use these examples to calibrate audit recommendations across genres. Every sampl
 - Apply the inner-voice test: words like `the`, `even`, `all just`, `still`, `anyway`, and `again` do not explain something the reader already understands or reassure them about the character or the writing. They change the tone and pacing, build rhythmic weight before the comma so the emotional turn lands harder, and sound like Maren thinking in her head.
 - Stripping them to make a "cleaner" grammatical skeleton would drain humanity from the beat. Route to **Cleared / Kept on Purpose** and do not recommend `Compress`.
 
+
+---
+
+## 8. Real-Time Weight vs. Summary (Rushed Turning Point & Protected Pushback)
+
+**Flagged Passage (Drama / Mystery):**
+> Jonah read the dockmaster's forged receipt twice. After ten years of defending his mentor to the harbor board, he realized his old captain had been skimming emergency grain funds all along, argued with him in the chart room until midnight, and walked out onto the pier determined to testify on Friday.
+
+**Protected Canon Constants & Plants:**
+- Evidence item: `the dockmaster's forged receipt`
+- Backstory span: `10 years` defending his mentor to `the harbor board`
+- Secret exposed: skimming `emergency grain funds`
+- Setting & deadline: `the chart room`, `midnight`, testimony on `Friday`
+
+**Diagnosis & Recommendation (`Expand to Real-Time`):**
+- A ten-year loyalty cracking open is a major stance shift, yet the entire confrontation and decision rush past in a single summary sentence while routine travel earlier in the chapter got full paragraphs.
+- Slow down and stage the chart-room confrontation in real time (dialogue, physical beats, and the exact moment Jonah stops making excuses for his mentor) rather than summarizing the argument off-camera. *(Conversely, if `story-state.json` is present and already marks an expanded quiet beat with active `internal_pushback`, `stance_shift`, or `author_kept: true`, protect that beat in **Cleared / Kept on Purpose** and never recommend `Compress` or `Swap to Summary`.)*
+
+---
+
+## 9. Short-Span Jargon Density vs. Tactical Jargon (`Defer` / `Compress` vs. `Keep`)
+
+### Case A: Flagged (Expert -> Expert Spec Sheet)
+> "The secondary intake baffle is oscillating at twelve hertz whenever the aft chiller cycles," Renata said, tapping the brass bypass collar. "The two-millimeter ceramic shims seat flush against the manifold shoulder, which damps the harmonic before it reaches the optical relay."
+>
+> "Already milled the replacement housing to four-thousandths," Ben said. "Installed the dual-lip viton seals this morning."
+
+**Protected Canon Constants & Plants:**
+- Fault & frequency: secondary intake baffle oscillating at `12 Hz` when the aft chiller cycles
+- Hardware specs: `2 mm` ceramic shims, `0.004"` housing tolerance, dual-lip viton seals
+- Protected downstream system: optical relay
+
+**Diagnosis & Recommendation (`Compress` / `Defer`):**
+- Two specialists who already understand the system are reciting a full engineering diagram to each other in two short dialogue beats. Unless the exact frequency, shim thickness, or seal compound drives a later hazard or choice, the reader only needs what job the system does, that a vibration needed fixing, and one grounding detail for voice.
+- Trim or defer the sub-specs while keeping their shorthand rapport and one concrete detail. *Check intent: keep any measurement that is a deliberate plant for later.*
+
+### Case B: Cleared / Kept on Purpose (Tactical Jargon Shutting Down a Probe)
+> "Strange that Pump Station Three needed an emergency seal right before the audit," Councilor Hale said mildly. "Were the crew running the line hot again?"
+>
+> "Standard thermal creep on a thirty-millimeter bronze bypass sleeve at nominal loop pressure," Sera said without looking up from her clipboard. "Torque tolerance stayed inside Section Nine limits. I can forward the calibration ledger if you want the decimal places."
+
+**Protected Canon Constants & Plants:**
+- Deflection framing: `30 mm` bronze bypass sleeve, nominal loop pressure, `Section Nine` limits
+- Character/leverage action: Sera answering Hale's intel-fishing literally to starve him of subtext and end the inquiry
+
+**Diagnosis & Recommendation (`Keep`, Severity: none):**
+- The technical stack is doing direct scene work: Sera is weaponizing literal jargon to parry a political probe without lying or giving Hale anything useful.
+- Route to **Cleared / Kept on Purpose**. Do not recommend `Compress` or `Defer`.

@@ -33,12 +33,12 @@ npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-pacing
 
 ## Six Diagnostic Craft Lenses
 
-1. **Mode Selection:** Identifies when crisp exposition outperforms camera-level description (scale, schedules, logistics, routine transitions) and when concrete sensory perception outperforms dry narrator summary (hazards, spatial geometry, emotional beats).
+1. **Mode Selection & Real-Time Weight:** Identifies when crisp summary outperforms camera-level description (scale, schedules, routine travel) and when concrete real-time scenes outperform dry narrator summary (hazards, emotional turning points, active internal pushback, and stance shifts).
 2. **The Double-Delivery / Echo Trap:** Catches places where the draft delivers the exact same fact twice across modes (in-world alert -> narrator translation, dialogue -> narrator restatement, or repeated realizations across beats).
 3. **Tempo vs. Detail Density:** Flags pre-action encyclopedia paragraphs, stacked passive room/instrument inventories during lulls, narrator essays during active crises, and clinical recaps crowding quiet aftermath dialogue.
 4. **Detail Calibration:** Spots over-described mechanics and redundant sensory modifiers alongside under-described spatial whiplash, POV-camera contradictions, and unanchored time jumps.
 5. **Double-Duty Check:** Explicitly flags high-density passages that advance worldbuilding and character psychology at the same time (`Keep` anchors) so you know what *not* to cut.
-6. **Suspense & Diagnostic Pacing:** Flags premature mystery-solving (requiring mundane diagnostic friction first) and over-explained scares that label an unknown threat too neatly.
+6. **Suspense, Diagnostic Pacing & Stakes Momentum:** Flags premature mystery-solving (requiring mundane diagnostic friction first), over-explained scares, and mid-chapter stakes deflation where active pressure resets cleanly to zero without fallout.
 
 ---
 
@@ -74,7 +74,8 @@ npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-pacing
 ## Deterministic Scanner
 
 ```text
-File: drafts/chapter_03.md  (paragraphs: 48)
+File: drafts/chapter_03.md  (paragraphs: 48, words: 3120)
+Detected Story State: none
 Candidate Echoes: 1
   - [strong] dialogue L42-42 -> narration L44-44 | numbers: three | terms: barges, fourth, garrison's, monday
 Long Narration Runs (4+ paragraphs without dialogue): 1

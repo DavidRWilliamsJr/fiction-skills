@@ -2,6 +2,31 @@
 
 All notable changes to `fiction-pacing` are documented in this file.
 
+## [0.3.0] - 2026-12-18
+
+### Added & Changed
+- **Short-Span Concept & Jargon Density (`SKILL.md`, `references/examples.md`):** Expanded Lens 3 to catch tight spans (1–3 short paragraphs or dialogue exchanges) stacking technical terms, measurements, hardware specs, or lore nouns, weighing both character needs and reader needs:
+  - *Expert -> Expert ("Job vs. Spec Sheet"):* Flags full mechanism explanations when the reader only needs what job the system does, what broke, and one grounding detail, while protecting verified `VOICE_BIBLE.md` anchors in full.
+  - *Expert -> Non-Expert & Tactical Jargon:* Clears legitimate briefings pitched to the listener and literal jargon used as a deliberate tactic (such as shutting down an intel-fishing probe), while flagging textbook drift with an intent check.
+- **Unmotivated Introductions & `Defer` Action (`SKILL.md`):** Separated canon *accuracy* from scene *placement* in Rule 4 (adding `Defer` while still listing exact values under **Keep intact** with a *"Check intent"* note), added the **"Does It Earn This Scene?"** check to Lens 4, calibrated mid-sprint spec stacks to `Medium` in Step 5, and added Example 9 to `references/examples.md`.
+
+## [0.2.2] - 2026-12-17
+
+### Fixed
+- **Mid-Chapter Dateline & Opening-Thought Handling (`scripts/scan_pacing.py`):** Replaced the start-of-file-only `is_leading_meta` check with scene-top tracking (`#` headings and `---` scene breaks) plus a pronoun/punctuation guard so mid-chapter italicized datelines (`*Docking Ring Seven — Three Hours Later*`) are not miscounted as narration paragraphs, while opening italicized internal thoughts (`*I knew it—they lied.*`) are preserved.
+
+## [0.2.1] - 2026-12-16
+
+### Changed
+- **Zero-Baseline Rule & No-Replacement Pruning (`SKILL.md`):** Added the **Zero-Baseline Rule** to Lens 4 (flagging repeated remarks on established, unremarkable environmental constants unless they deviate or impede the character, while explicitly protecting first-arrival grounding and deliberate POV motifs) and **No-Replacement Pruning** to Core Rule 1 (suggesting plain deletion or plain physical reality when cutting an outdated metaphor/simile rather than inventing a rhythm-slot replacement).
+
+## [0.2.0] - 2026-12-16
+
+### Added & Changed
+- **Optional Read-If-Present `story-state.json` Bridge (Zero Plus Dependency):** `scripts/scan_pacing.py` now auto-detects a valid `story-state.json` in up to 4 parent directories (`Detected Story State: <path> | none`), failing open silently if absent, malformed, or unrelated. `SKILL.md` passively reads detected state to protect active `internal_pushback`, `stance_shift`, and `author_kept` beats from compression—without ever requiring Plus skills, running external validators, or warning when stale.
+- **Real-Time Weight vs. Summary Compression (`Expand to Real-Time`) & Within-Chapter Stakes Momentum:** Upgraded Lens 1 (catching high-stakes turning points rushed in two lines of summary alongside routine travel dragging in real time, adding Example 8 to `references/examples.md`) and Lens 6 (catching mid-chapter stakes deflation).
+- **Permission to Fail, Dark-Fiction Craft Framing & Rule Provenance:** Added explicit Permission to Fail, neutral craft framing for dark/gritty scenes, and `*(from workspace rules)*` provenance tagging.
+
 ## [0.1.1] - 2026-12-12
 
 ### Changed

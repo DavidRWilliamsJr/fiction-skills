@@ -27,6 +27,23 @@ INVENTORY = re.compile(
     re.I,
 )
 
+DATELINE_PRONOUN_RE = re.compile(
+    r"\b(?:i|he|she|we|they|you|me|him|her|us|them|my|his|our|their|your)\b",
+    re.I,
+)
+
+
+def _is_standalone_dateline_header(stripped):
+    """Return True for short standalone italicized scene-top dateline/location headers."""
+    if not re.fullmatch(r"(?:\*[^*]+\*|_[^_]+_)", stripped):
+        return False
+    inner = stripped[1:-1].strip()
+    if not inner or any(q in inner for q in ('"', "\u201c", "\u201d")) or inner.endswith(("?", "!")):
+        return False
+    if len(inner.split()) > 25 or DATELINE_PRONOUN_RE.search(inner):
+        return False
+    return True
+
 
 def is_binary_file(path):
     if os.path.splitext(path)[1].lower() in BINARY_EXTS:
@@ -36,18 +53,48 @@ def is_binary_file(path):
     return b"\x00" in head or head.startswith(b"PK\x03\x04")
 
 
+def detect_story_state(target_path):
+    """Walk up to 4 parent directories for a valid, read-only story-state.json.
+
+    Fails open silently (returns None) if missing, unreadable, malformed JSON,
+    or an unrelated JSON file without story-state keys—so Free users without
+    Plus skills never hit errors or false detections.
+    """
+    cur = os.path.abspath(os.path.dirname(target_path) or ".")
+    for _ in range(5):
+        cand = os.path.join(cur, "story-state.json")
+        if os.path.isfile(cand):
+            try:
+                with open(cand, encoding="utf-8-sig") as fh:
+                    data = json.load(fh)
+                if isinstance(data, dict) and ("scenes" in data or "characters" in data):
+                    return cand
+            except (OSError, ValueError):
+                return None
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return None
+
+
 def read_paragraphs(path):
     paras, buf, start = [], [], None
+    at_scene_top = True
     with open(path, encoding="utf-8", errors="replace") as fh:
         for n, raw in enumerate(fh, 1):
             line = raw.rstrip("\n")
             s = line.strip()
-            is_leading_meta = not paras and not buf and re.fullmatch(r"(\*[^*]+\*|_[^_]+_)", s)
-            is_break = not s or s.startswith("#") or re.fullmatch(r"[-*_]{3,}", s) or is_leading_meta
+            is_heading_or_rule = s.startswith("#") or bool(re.fullmatch(r"[-*_]{3,}", s))
+            is_dateline = not buf and at_scene_top and _is_standalone_dateline_header(s)
+            is_break = not s or is_heading_or_rule or is_dateline
+            if is_heading_or_rule:
+                at_scene_top = True
             if not is_break:
                 if start is None:
                     start = n
                 buf.append(s)
+                at_scene_top = False
             elif buf:
                 paras.append((start, n - 1, " ".join(buf)))
                 buf, start = [], None
@@ -81,6 +128,7 @@ def scan(path, window, run_len, min_run_words, big):
     total_words = sum(len(p[2].split()) for p in paras)
     out = {
         "file": path, "paragraphs": len(paras), "words": total_words,
+        "detected_story_state": detect_story_state(path),
         "echoes": [], "runs": [], "inventories": [], "blocks": [],
     }
 
@@ -155,6 +203,7 @@ def main():
     for r in results:
         print("-" * 60)
         print(f"File: {r['file']}  (paragraphs: {r['paragraphs']}, words: {r['words']})")
+        print(f"Detected Story State: {r['detected_story_state'] or 'none'}")
         if r["words"] > 6000:
             print(
                 f"Warning: {r['words']:,} words detected. "
