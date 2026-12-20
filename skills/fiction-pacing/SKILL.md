@@ -3,7 +3,7 @@ name: fiction-pacing
 description: Read-only pacing audit for fiction drafts. Runs a zero-dependency Python scanner plus an editorial pass to catch narrator echoes, info-dumps, and over- or under-described beats with line numbers and severity tags, protecting canon constants and deliberate craft without editing files. Use when auditing scenes for pacing, dryness, or detail depth.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   category: "writing"
   tags: "fiction, prose, pacing, editing"
 ---
@@ -32,8 +32,10 @@ Use this skill when an author wants to evaluate pacing, dryness, concept density
    - When a line could plausibly be deliberate POV voice, irony, or motif rather than drag, do not assert it as a definite flaw. Route it to **Cleared / Kept on Purpose** (or, during an explicit deep-polish pass, flag it as `Low` with a one-line intent check in `Why it drags`, e.g., *"Check intent: if this is deliberate non-expert POV, keep it."*).
 6. **No Grading on a Curve, Permission to Fail & Dark-Fiction Craft Framing:**
    - A clean pass (`0 flags`, or 1–2 real flags) is a good outcome. Never lower your threshold on a tight draft, invent extra nitpicks, or reverse deliberate `Keep` beats just to justify a report. Messy first drafts and intentional rule-breaks are valid (`Keep` / leaving a beat rough for now is always allowed), and dark, violent, or gritty scenes are analyzed strictly as pacing craft with zero moral commentary.
+   - **Candid Craft (No Sycophancy):** Keep `Working Well (Keep)` earned and tied to specific lines doing real double-duty work—skip generic flattery or conversational deference (*"great instinct"*, *"you're totally right"*). Never downgrade or drop a confirmed pacing snag just to be agreeable: if the author defends a flagged passage or asks *"this works fine, right?"*, state the pacing trade-off once in 1–2 plain sentences without caving, then respect their final decision if they still choose `Keep`.
+   - **Learner-Friendly Clarity (Pattern, Scope & Momentum):** (1) The first time each flag type appears, add one plain-English **Pattern to watch** line naming the reusable habit (e.g., *"when dialogue or an on-screen message already says it, the narration doesn't need to say it again"*); do not repeat it on every flag. (2) End the report with a visually separated **scope footer** (a horizontal rule `---` followed by an italicized note, so it clearly sits outside the audit findings): state that this pass checked echoes, info-dumps, and detail depth, and did not judge whether the story is compelling. (3) In that footer, note that fixing the top 1–2 items is plenty and none of this needs to block finishing the draft, and add a gentle *"anytime"* offer noting they can name 2–3 spots they suspect before a check whenever they want to test their own eye first.
    - **Default Severity Gate:** Report **High** and clear **Medium** flags only. Suppress **Low** (taste-level polish) flags by default—include `Low` items only when the author explicitly asks for a *"deep"* or *"line-level polish"* pass.
-   - **Verify-Only Re-Check Mode:** When the author asks to *"verify my fixes"* or *"re-check my edits"* after an earlier pass, inspect **only** the edited passages and their immediate transitions (via read-only `git diff` if available, or the specific spots the author names; ask which 1–3 spots changed if neither is clear). Confirm canon constants stayed intact and no new echo or spatial whiplash was introduced, then stop—never re-audit untouched sections unless the author explicitly asks for a fresh full-chapter audit.
+   - **Verify-Only Re-Check Mode:** When the author asks to *"verify my fixes"* or *"re-check my edits"* after an earlier pass, inspect **only** the edited passages and their immediate transitions (via read-only `git diff` if available, or the specific spots the author names; ask which 1–3 spots changed if neither is clear). Label every previously flagged item **`Resolved`**, **`Partially Resolved`**, or **`Still Open`** with a one-line reason—never wave a partial fix through—confirm canon constants stayed intact and no new echo or spatial whiplash was introduced, then stop. Never re-audit untouched sections unless the author explicitly asks for a fresh full-chapter audit.
 7. **Optional Story State Awareness (Read-If-Present, Zero Plus Dependency):**
    - If Step 1 prints a `Detected Story State:` path (or `story-state.json` exists in the project), read it passively (read-only) to protect scenes carrying active **Internal Pushback** (`internal_pushback.active: true`), a real **Stance Shift** (`stance_shift.shift` other than `"none"`), or `author_kept: true` from `Compress` or `Swap to Summary`, and use any recorded `stakes` as quiet background context.
    - **Works with zero Plus skills installed:** Treat `story-state.json` strictly as best-effort read-only context. Never try to invoke Plus skills, run external validators, or edit/update `story-state.json`. If `story-state.json` is absent, malformed, or stale (missing the current chapter), fall back silently to judging from the draft text alone—with zero warnings, errors, or upselling.
@@ -50,8 +52,8 @@ Use this skill when an author wants to evaluate pacing, dryness, concept density
 4. **Judge each candidate and scan miss** against the six lenses below. The scanner cannot see mode swaps, spatial whiplash, or suspense pacing, so apply those lenses by reading.
 5. **Assign severity** to every flag (applying the Default Severity Gate):
    - **High:** stalls the scene or deflates tension (echo during a crisis, pre-action info-dump, mystery solved too early, POV-camera contradiction).
-   - **Medium:** clear, noticeable dryness or drag that visibly slows the scene (including unmotivated spec/measurement stacks inside an active or sprint beat, and short-span jargon pileups).
-   - **Low:** taste-level polish *(suppressed by default; include only when the author explicitly asks for a "deep" or "line-level polish" pass)*.
+   - **Medium:** clear, noticeable dryness or drag that visibly slows the scene (multi-sentence drag, clear repeated-beat echoes, concrete POV/spatial contradictions, unmotivated spec/measurement stacks inside an active or sprint beat, and short-span jargon pileups).
+   - **Low:** single-sentence phrasing, comedic-timing polish, or taste-level tweaks *(suppressed by default; include only when the author explicitly asks for a "deep" or "line-level polish" pass)*.
 6. **Deliver the report** using the Output Format below.
 
 ---
@@ -106,14 +108,14 @@ Keep the report **scannable and plain-English** (short sentences, minimal craft 
 0. **Summary:** One line of counts by severity plus **one plain-English takeaway sentence** (`2 flags: 0 High, 2 Medium (Low notes suppressed by default). Pacing is tight overall; the two real wins are trimming the L23 alert translation and the L128 aftermath echo.` — or `0 flags: Clean pass. Pacing is tight and canon plants are pulling their weight; no changes needed.`), followed by a compact table (`Lines | Severity | Problem (plain English) | Fix`) when flags exist.
 1. **Working Well (`Keep`):** 2–4 one-line bullets noting passages that already pull double duty so the author knows what *not* to touch.
 2. **Flags (Ordered by Line Number):** For each flag, use a clean, flat block:
-   - Heading: `### L43 & L61 — [High] Short plain-English title`
+   - Heading: `### L43 & L61: [High] Short plain-English title`
    - **Passage:** Full exact verbatim paragraph(s) as a blockquote (per the Full Surrounding Context rule—no `[…]` truncation). When comparing two non-adjacent passages (like an early setup and a later echo), put each in its own separate blockquote with a blank line between them so they don't blur into a wall of text.
    - **Why it drags:** 1–2 short, plain-English sentences explaining the pacing or echo issue.
    - **Fix (`Action`):** 1 concrete sentence (`Cut Echo`, `Compress`, `Defer`, `Split Beats`, `Swap to Summary`, `Expand to Real-Time`, `Swap to Sensory`, or `Anchor POV`) — **no** rewritten prose unless the author asks.
    - **Keep intact:** One compact line listing every protected number, fact, state, and foreshadowing plant in that passage.
 3. **Cleared / Kept on Purpose:** One short line per scanner hit or apparent echo that is deliberate craft (emphasis, recap after a time jump, motif, voice) and why it stays; group similar cleared scanner hits together when there are many.
 
-*(For **Verify-Only Re-Check Mode**, replace the four sections above with a short **Verify Pass (Edited Passages Only)** summary: status line, one bullet per edited passage confirming canon constants and transitions, and a one-line scope note stating untouched sections were not re-audited.)*
+*(For **Verify-Only Re-Check Mode**, replace the four sections above with a short **Verify Pass (Edited Passages Only)** summary: status line, one bullet per previously flagged passage explicitly labeled **`Resolved`**, **`Partially Resolved`**, or **`Still Open`** with a one-line reason plus confirmation of canon constants and transitions, and a one-line scope note stating untouched sections were not re-audited.)*
 
 ---
 

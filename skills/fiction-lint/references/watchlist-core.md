@@ -57,6 +57,7 @@
   - *Exception:* Protect intentional translation where a character simplifies jargon, telemetry, or double-speak for a non-specialist listener (*"Forty percent means we don't survive a burn."*).
 - **"As You Know, Bob" Exposition:** Characters explaining mechanics, lore, or hierarchy to peers who already know it. *(Fix: show competence through shorthand, margin arguments, and operational consequences).*
 - **Therapist De-escalation:** Characters speaking in overly polite, validating paragraphs during high-stress conflict (*"I hear your concern, however..."*). *(Fix: use interruptions, clipped cadence, deflection, or procedural pivots).*
+- **Adverbial (`-ly`) Dialogue Tag Shortcuts:** Telling tone via an `-ly` adverb on a speech verb (*"she said quietly," "he snapped angrily"*) when dialogue rhythm or a small physical beat can show the tension directly. *(Fix: swap for plain "said" or a grounded physical micro-action when the adverb is doing lazy lifting; protect intentional low-key tags that keep pacing brisk without melodrama).*
 
 ### Pacing & Rhythm Snags
 - **Rule of Three Addiction:** Grouping adjectives, nouns, or clauses in symmetrical threes (*"cold, dark, and unforgiving"*). *(Fix: break the rhythm with one sharp detail or two contrasting ones).*
@@ -76,4 +77,5 @@
 ### Grounding & Density Tics
 - **Redundant Sensory Doubles:** Pairing a sensory modifier with a noun or verb that already carries the same meaning (*"soundless silence," "whispered softly," "empty void," "cold chill"*). *(Fix: cut the redundant modifier and let the stronger noun or verb stand alone).*
 - **Visual-Only Description:** Describing spaces or action strictly by sight. *(Fix: ground with non-visual sensory cues—floor vibration, pressure changes, smells, temperature, ambient sound cutting out).*
+- **Filter-Word Distance:** Unnecessary POV filter constructions outside dialogue (*"she saw," "he could hear," "she noticed," "he realized"*) that insert a camera lens between the reader and the sensory event. *(Fix: cut the filter and let the sensory detail land directly when close immediacy works better; protect deliberate eavesdropping, delayed realization, or intentional POV distance).*
 - **Somatic / "Static" Anxiety Stacking:** Stacking multiple internal nerve metaphors in one scene—including metaphorical *"static"*, *"buzz"*, *"pulse"*, or *"warm ears"*. *(Fix: cut internal symptom lists; let nerves show in dialogue timing and small physical task errors).*

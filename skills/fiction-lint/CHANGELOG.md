@@ -2,6 +2,41 @@
 
 All notable changes to `fiction-lint` are documented in this file.
 
+## [0.9.1] - 2026-12-20
+
+### Added & Changed
+- **Candid Craft (No Sycophancy) (`SKILL.md`):** Added always-on anti-sycophancy mechanics—earned praise only (no conversational deference), a one-shot craft trade-off rule under author pushback while still honoring *"Keep as-is"*, and required **`Resolved` / `Partially Resolved` / `Still Open`** labels in Verify-Only Re-Check Mode.
+- **Learner-Friendly Clarity (`SKILL.md`):** Added a one-time **Pattern to watch** line per flag type plus a visually separated (`---` + italicized) scope/momentum footer stating what the pass did not judge, encouraging finishing the draft over revision-hell, and offering an optional *"anytime"* pre-check self-spot invitation.
+
+### Rejected / Not Implemented
+- **Separate "Tough Editor / Stress-Test Mode":** Rejected in favor of always-on Candid Craft mechanics—extra mode switches add overhead for emerging writers and push LLMs to invent nitpicks against *No Grading on a Curve*.
+
+## [0.9.0] - 2026-12-17
+
+### Added
+- **Candidate Tight-Window Local Echoes (`scripts/scan_prose.py`, `SKILL.md`):** Added a 25-word narration echo scanner outside quoted dialogue for non-stopword content words (`>= 4` chars) not already tracked by Distinctive or Workhorse lists, automatically excluding proper nouns (`Chen`, `Ganymede`) so adjacent-sentence echoes like `eyes` or `small` surface deterministically.
+
+### Fixed & Changed
+- **Heading & Dateline Exemption for `--no-em-dash` (`scripts/scan_prose.py`):** `detect_em_dashes()` now skips Markdown `#` headings and short standalone italicized scene-top dateline/location headers (`*Aboard Ark 04 — Ganymede*`) immediately after start-of-file, headings, or `---` scene breaks while still catching italicized interior-thought em-dashes.
+- **Report-Hygiene Hardening (`SKILL.md`):** Clarified that editorial Section 4 AI tics (such as `"quiet [noun]"`—*"quiet reality"*, *"quiet weight"*) always take priority in **Hard Flags** even if *"quiet"* also hit a Workhorse Cluster, and explicitly banned ASCII `...` quote truncation alongside `[…]`.
+
+## [0.8.1] - 2026-12-16
+
+### Changed
+- **No-Replacement Pruning (`SKILL.md`):** Added explicit guidance under *Grounded Fixes, Not Thesaurus Soup* so cutting an outdated metaphor, simile, or decorative comparison suggests plain deletion or stating the physical reality plainly rather than inventing a replacement comparison to fill the sentence's rhythm slot.
+
+## [0.8.0] - 2026-12-16
+
+### Added
+- **Deterministic Line-Craft Metrics (`scripts/scan_prose.py`, `references/watchlist-core.md`, `SKILL.md`):** Folded three zero-token candidate metrics directly into `scan_prose.py` so line-level polish stays consolidated in one scanner:
+  1. **Candidate Filter Constructions (outside dialogue):** Detects POV sensory/cognitive filter phrases (`she noticed`, `he could hear`, `she realized`, etc.) outside quoted speech.
+  2. **Candidate `-ly` Dialogue Tags:** Detects speech-verb + `-ly` adverb attribution tags (`said quietly`, `snapped angrily`) adjacent to quoted dialogue while excluding non-adverb `-ly` words (`only`, `early`, `family`, `reply`, etc.).
+  3. **Sentence-Length Cadence & Monotony Runs:** Computes sentence count, mean length, standard deviation (`stdev`), and flags 5+ consecutive monotone (tight `<= 3`-word spread) or 4+ consecutive staccato (`<= 5`-word) non-dialogue sentences.
+- **Permission to Fail, Dark-Fiction Craft Framing & Rule Provenance (`SKILL.md`):** Added explicit Permission to Fail, neutral craft framing for dark/gritty prose, verbatim no-`[…]`-truncation reminder, and `*(from workspace rules)*` provenance tagging, while routing confirmed filter/`-ly`/cadence issues to **Dialogue & Structural Flags** and cleared intentional uses to **Protected / Intentionally Kept**.
+
+### Fixed
+- **Home-Directory Climb Guard (`scripts/scan_prose.py`):** Prevented `find_project_root()` from mistaking a user's global `~/.agents` home folder for the active project root when scanning standalone files outside a git repo, eliminating slow full-home-directory walks.
+
 ## [0.7.0] - 2026-12-13
 
 ### Added

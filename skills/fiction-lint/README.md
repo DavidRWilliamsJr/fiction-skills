@@ -5,6 +5,7 @@
 `fiction-lint` pairs a **zero-dependency Python scanner** (`scripts/scan_prose.py`) with a **voice-aware editorial pass**, and **never modifies your manuscript files**.
 
 **Good to Know / Limitations:**
+- **Chat-based only (plain Markdown):** Runs directly inside your AI chat with no custom UI or separate app.
 - **Plain text only (`.md` or `.txt`):** Rejects `.docx`, `.pdf`, and other binary formats. Export or paste one chapter as Markdown or plain text.
 - **One chapter at a time (best under ~6,000 words):** Designed for single-chapter audits (plus optional adjacent chapters for cross-chapter echo checks), not full manuscripts in one shot.
 - **Strictly read-only on your manuscript:** Reports issues with line numbers and grounded fix options, and never edits your draft or reference files. *(Write permission is only used if you explicitly ask to save optional `.fiction-lint.json` project defaults; the skill makes no network requests.)*
@@ -12,9 +13,6 @@
 - **Not a grammar or spellchecker:** Focuses on prose polish (word clusters, repeated descriptors, clichés, AI tics, and rhythm snags) rather than basic spelling or punctuation mechanics.
 - **English prose:** Watchlists and optional genre packs are tuned for English fiction.
 
-```bash
-npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
-```
 *(See [`INSTALL.md`](INSTALL.md) for compatible Antigravity, Claude Code, and Codex discovery paths.)*
 
 ---
@@ -50,6 +48,11 @@ Cliché / AI Tic Matches: 4
   - [ai_tics] 'well-practiced' x1 (lines: 34)
   - [ai_tics] 'long practice' x1 (lines: 56)
 Stray Export / AI Artifacts: 0
+Candidate Filter Constructions (outside dialogue): 2
+  - 'she noticed' (L18), 'she could hear' (L74)
+Candidate '-ly' Dialogue Tags: 1
+  - 'said quietly' (L44)
+Sentence Cadence: 112 sentences (avg 15.6 words, stdev 7.4)
 ```
 
 ### 2. Voice-Aware Editorial Report (Excerpt)
@@ -86,7 +89,7 @@ Stray Export / AI Artifacts: 0
 
 ## Key Features
 
-- **Zero-Dependency Python Scanner:** Requires only **Python 3.9+** (standard library only—no `pip install`). Computes publisher/MS-Word body-text word counts, exact line numbers, lemma-grouped workhorse clusters, cross-chapter echoes, and stray Markdown/Google-Docs export artifacts.
+- **Zero-Dependency Python Scanner:** Requires only **Python 3.9+** (standard library only—no `pip install`). Computes publisher/MS-Word body-text word counts, exact line numbers, lemma-grouped workhorse clusters, candidate POV filter constructions, `-ly` adverbial dialogue tags, sentence-length variance & monotone/staccato runs, cross-chapter echoes, and stray Markdown/Google-Docs export artifacts.
 - **Automatic Voice & Style Guide Discovery:** Automatically finds project voice, style, or character guides regardless of naming convention (while skipping archives, drafts, and spoiler/vault folders), and falls back cleanly when none exists.
 - **Persistent Project Config (`.fiction-lint.json`):** Set your preferred genres, `--no-em-dash`, `--cluster-window`, and `--voice-guide` once per book (by asking *"Set up `fiction-lint`"* in chat or running `--init`) so you never have to remember flags between sessions. See [Usage & Options](#usage--options) below for details.
 - **Preferred & Optional Genre Library:** Out of the box, `scan_prose.py` loads only `references/watchlist-core.md` plus any packs placed in `references/preferred/`. Six full genre packs live in `references/optional/` (`scifi`, `suspense`, `intrigue`, `fantasy`, `childrens`, `romance`) so unrelated genres never collide.

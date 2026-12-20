@@ -2,6 +2,16 @@
 
 All notable changes to `fiction-pacing` are documented in this file.
 
+## [0.3.1] - 2026-12-20
+
+### Added & Changed
+- **Candid Craft (No Sycophancy) (`SKILL.md`):** Added always-on anti-sycophancy mechanics—earned `Working Well` praise only (no conversational deference), a one-shot pacing trade-off rule under author pushback while still honoring `Keep`, and required **`Resolved` / `Partially Resolved` / `Still Open`** labels in Verify-Only Re-Check Mode.
+- **Learner-Friendly Clarity (`SKILL.md`):** Added a one-time **Pattern to watch** line per flag type plus a visually separated (`---` + italicized) scope/momentum footer stating what the pass did not judge, encouraging finishing the draft over revision-hell, and offering an optional *"anytime"* pre-check self-spot invitation.
+- **Severity Gate & Heading Polish (`SKILL.md`):** Clarified `Medium` vs. `Low` in Step 5 (reserving `Medium` for multi-sentence drag, clear repeated-beat echoes, and concrete POV/spatial contradictions while keeping single-sentence phrasing or comedic-timing tweaks at `Low`), and replaced the em-dash in the Output Format heading template with `:` so dash-free workspace rules aren't tripped.
+
+### Rejected / Not Implemented
+- **Separate "Tough Editor / Stress-Test Mode":** Rejected in favor of always-on Candid Craft mechanics—extra mode switches add overhead for emerging writers and push LLMs to invent nitpicks against *No Grading on a Curve* (existing *"deep pass"* trigger already covers `Low`-severity polish when wanted).
+
 ## [0.3.0] - 2026-12-18
 
 ### Added & Changed

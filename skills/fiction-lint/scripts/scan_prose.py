@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -323,10 +324,100 @@ def detect_export_artifacts(raw_text: str) -> list[dict]:
 
 EM_DASH_PATTERN = re.compile(r"—|(?<!-)--(?!-)")
 
+QUOTED_SPAN_RE = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d')
 
-def detect_em_dashes(raw_text: str) -> list[dict]:
-    """Detect every em-dash ('—') or double-hyphen dash ('--') outside frontmatter/code blocks."""
+FILTER_CONSTRUCTION_RE = re.compile(
+    r"\b(?:"
+    r"(?:i|he|she|they|we)\s+(?:could\s+(?:see|hear|feel|smell|taste)|saw|heard|felt|noticed|realized|watched|wondered|knew\s+that|thought\s+that)"
+    r"|[A-Z][a-z]{1,20}\s+(?:could\s+(?:see|hear|feel|smell|taste)|noticed|realized|watched|wondered)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+SPEECH_VERBS_PAT = (
+    r"said|asked|replied|answered|whispered|murmured|muttered|shouted|snapped|"
+    r"called|added|warned|insisted|admitted|agreed|sighed|groaned|laughed|continued"
+)
+ADVERB_TAG_AFTER_RE = re.compile(rf"\b({SPEECH_VERBS_PAT})\s+([a-z]{{4,}}ly)\b", re.IGNORECASE)
+ADVERB_TAG_BEFORE_RE = re.compile(rf"\b([a-z]{{4,}}ly)\s+({SPEECH_VERBS_PAT})\b", re.IGNORECASE)
+NON_ADVERB_LY = {
+    "only", "early", "family", "reply", "belly", "ally", "bully", "holy",
+    "lonely", "friendly", "likely", "unlikely", "daily", "weekly", "monthly",
+    "yearly", "ugly", "silly", "chilly", "deadly", "costly", "orderly",
+    "timely", "lovely", "lively", "hardly", "barely", "rarely", "nearly",
+}
+
+ABBREV_PROTECT_RE = re.compile(
+    r"\b(?:Mr|Mrs|Ms|Dr|Prof|Lt|Capt|Cmdr|Col|Gen|Sgt|St|vs|etc)\.",
+    re.IGNORECASE,
+)
+
+DATELINE_PRONOUN_RE = re.compile(r"\b(?:i|he|she|we|they|you|me|him|her|us|them|my|his|our|their|your)\b", re.IGNORECASE)
+
+TIGHT_ECHO_WINDOW_WORDS = 25
+TIGHT_ECHO_STOPWORDS = {
+    "that", "this", "these", "those", "with", "from", "into", "onto", "upon",
+    "over", "under", "after", "before", "about", "against", "between", "through",
+    "during", "without", "within", "along", "across", "behind", "beyond", "around",
+    "near", "down", "back", "away", "here", "there", "where", "when", "while",
+    "what", "which", "who", "whom", "whose", "were", "been", "being", "have",
+    "having", "does", "doing", "done", "will", "would", "shall", "should",
+    "could", "might", "must", "need", "dare", "used", "they", "them", "their",
+    "theirs", "themselves", "your", "yours", "yourself", "yourselves", "ours",
+    "ourselves", "himself", "herself", "itself", "each", "every", "either",
+    "neither", "both", "some", "any", "most", "more", "less", "many", "much",
+    "such", "other", "another", "same", "only", "very", "just", "even",
+    "still", "also", "then", "than", "once", "ever", "never", "always", "often",
+    "again", "already", "almost", "enough", "quite", "rather", "though", "although",
+    "because", "since", "unless", "until", "whether", "like", "make", "made",
+    "take", "took", "taken", "come", "came", "went", "gone", "know", "knew",
+    "known", "think", "thought", "said", "asked",
+}
+
+
+def detect_filter_candidates(cleaned_lines: list[tuple[int, str]], raw_lines: list[str]) -> list[dict]:
+    """Detect candidate POV filter constructions outside quoted dialogue."""
     hits: list[dict] = []
+    for ln, _ in cleaned_lines:
+        raw = raw_lines[ln - 1]
+        unquoted = QUOTED_SPAN_RE.sub(" ", raw)
+        for m in FILTER_CONSTRUCTION_RE.finditer(unquoted):
+            phrase = re.sub(r"\s+", " ", m.group(0)).strip()
+            hits.append({
+                "line": ln,
+                "matched": phrase,
+                "excerpt": raw.strip()[:140],
+            })
+    return hits
+
+
+def detect_adverbial_dialogue_tags(cleaned_lines: list[tuple[int, str]], raw_lines: list[str]) -> list[dict]:
+    """Detect '-ly' adverbial dialogue tags adjacent to quoted speech."""
+    hits: list[dict] = []
+    for ln, _ in cleaned_lines:
+        raw = raw_lines[ln - 1]
+        if not any(q in raw for q in ('"', "\u201c", "\u201d")):
+            continue
+        unquoted = QUOTED_SPAN_RE.sub(" ", raw)
+        seen_spans: set[tuple[int, int]] = set()
+        for regex, adv_group in ((ADVERB_TAG_AFTER_RE, 2), (ADVERB_TAG_BEFORE_RE, 1)):
+            for m in regex.finditer(unquoted):
+                adv = m.group(adv_group).lower()
+                if adv in NON_ADVERB_LY or m.span() in seen_spans:
+                    continue
+                seen_spans.add(m.span())
+                hits.append({
+                    "line": ln,
+                    "tag": re.sub(r"\s+", " ", m.group(0)).strip(),
+                    "adverb": adv,
+                    "excerpt": raw.strip()[:140],
+                })
+    return hits
+
+
+def analyze_sentence_cadence(raw_text: str) -> dict:
+    """Measure sentence-length variance and detect monotone or staccato runs."""
+    sentences: list[tuple[int, int, bool]] = []  # (line_no, word_count, has_dialogue)
     in_frontmatter = False
     in_code_block = False
 
@@ -342,10 +433,132 @@ def detect_em_dashes(raw_text: str) -> list[dict]:
         if stripped.startswith("```"):
             in_code_block = not in_code_block
             continue
-        if in_code_block or not stripped or re.match(r"^[-*_]{3,}$", stripped):
+        if (
+            in_code_block
+            or not stripped
+            or stripped.startswith("#")
+            or re.match(r"^[-*_]{3,}$", stripped)
+            or (stripped.startswith("<!--") and stripped.endswith("-->"))
+        ):
+            continue
+
+        has_quote = any(q in stripped for q in ('"', "\u201c", "\u201d"))
+        scrubbed = ABBREV_PROTECT_RE.sub(lambda m: m.group(0)[:-1] + "<DOT>", stripped)
+        scrubbed = re.sub(r"[*_~`|]+", "", scrubbed)
+        parts = re.split(r"(?<=[.!?])[\"\u201d')]*\s+", scrubbed)
+        for part in parts:
+            words = [tok for tok in part.split() if re.search(r"[A-Za-z0-9]", tok)]
+            if words:
+                sentences.append((idx, len(words), has_quote))
+
+    if not sentences:
+        return {
+            "sentence_count": 0,
+            "avg_words": 0.0,
+            "stdev_words": 0.0,
+            "monotone_runs": [],
+            "staccato_runs": [],
+        }
+
+    lengths = [wc for _, wc, _ in sentences]
+    avg = sum(lengths) / len(lengths)
+    variance = sum((wc - avg) ** 2 for wc in lengths) / len(lengths)
+    stdev = math.sqrt(variance)
+
+    # Staccato runs: 4+ consecutive very short sentences (<= 5 words each) outside dialogue lines
+    staccato_runs: list[dict] = []
+    i = 0
+    while i < len(sentences):
+        if sentences[i][1] <= 5 and not sentences[i][2]:
+            j = i + 1
+            while j < len(sentences) and sentences[j][1] <= 5 and not sentences[j][2]:
+                j += 1
+            if j - i >= 4:
+                staccato_runs.append({
+                    "sentence_count": j - i,
+                    "lines": [sentences[i][0], sentences[j - 1][0]],
+                    "lengths": [sentences[k][1] for k in range(i, j)],
+                })
+            i = j
+        else:
+            i += 1
+
+    # Monotone runs: 5+ consecutive non-dialogue sentences (>= 7 words) all within a tight <= 3-word spread
+    monotone_runs: list[dict] = []
+    i = 0
+    while i < len(sentences):
+        if sentences[i][1] >= 7 and not sentences[i][2]:
+            j = i + 1
+            window_lens = [sentences[i][1]]
+            while j < len(sentences) and sentences[j][1] >= 7 and not sentences[j][2]:
+                cand_lens = window_lens + [sentences[j][1]]
+                if max(cand_lens) - min(cand_lens) <= 3:
+                    window_lens = cand_lens
+                    j += 1
+                else:
+                    break
+            if j - i >= 5:
+                monotone_runs.append({
+                    "sentence_count": j - i,
+                    "lines": [sentences[i][0], sentences[j - 1][0]],
+                    "lengths": window_lens,
+                })
+            i = j if j - i >= 5 else i + 1
+        else:
+            i += 1
+
+    return {
+        "sentence_count": len(sentences),
+        "avg_words": round(avg, 1),
+        "stdev_words": round(stdev, 1),
+        "monotone_runs": monotone_runs,
+        "staccato_runs": staccato_runs,
+    }
+
+
+def _is_standalone_dateline_header(stripped: str) -> bool:
+    """Return True for short standalone italicized location/dateline headers (e.g. '*Aboard Ark 04 — Ganymede*')."""
+    if not re.match(r"^(?:\*[^*]+\*|_[^_]+_)$", stripped):
+        return False
+    inner = stripped[1:-1].strip()
+    if not inner or any(q in inner for q in ('"', "\u201c", "\u201d")) or inner.endswith(("?", "!")):
+        return False
+    words = inner.split()
+    if len(words) > 25 or DATELINE_PRONOUN_RE.search(inner):
+        return False
+    return True
+
+
+def detect_em_dashes(raw_text: str) -> list[dict]:
+    """Detect every em-dash ('—') or double-hyphen dash ('--') outside frontmatter, code blocks, headings, and scene datelines."""
+    hits: list[dict] = []
+    in_frontmatter = False
+    in_code_block = False
+    at_scene_top = True
+
+    for idx, raw_line in enumerate(raw_text.splitlines(), start=1):
+        stripped = raw_line.strip()
+        if idx == 1 and stripped == "---":
+            in_frontmatter = True
+            continue
+        if in_frontmatter:
+            if stripped == "---":
+                in_frontmatter = False
+                at_scene_top = True
+            continue
+        if stripped.startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block or not stripped:
             continue
         if stripped.startswith("<!--") and stripped.endswith("-->"):
             continue
+        if stripped.startswith("#") or re.match(r"^[-*_]{3,}$", stripped):
+            at_scene_top = True
+            continue
+        if at_scene_top and _is_standalone_dateline_header(stripped):
+            continue
+        at_scene_top = False
 
         found = EM_DASH_PATTERN.findall(raw_line)
         if found:
@@ -355,6 +568,76 @@ def detect_em_dashes(raw_text: str) -> list[dict]:
                 "excerpt": stripped[:140],
             })
     return hits
+
+
+def detect_tight_echo_candidates(
+    cleaned_lines: list[tuple[int, str]],
+    raw_lines: list[str],
+    excluded_terms: set[str],
+    window_words: int = TIGHT_ECHO_WINDOW_WORDS,
+) -> list[dict]:
+    """Detect non-stopword content words (>=4 chars) repeated within a tight narration window outside dialogue."""
+    narration_tokens: list[tuple[int, str]] = []
+    has_lowercase: set[str] = set()
+    has_midsentence_cap: set[str] = set()
+
+    for ln, _ in cleaned_lines:
+        raw = raw_lines[ln - 1]
+        if raw.lstrip().startswith("#"):
+            continue
+        unquoted = QUOTED_SPAN_RE.sub(" ", raw)
+        unquoted = re.sub(r"<<.*?>>|<[^>]+>", " ", unquoted)
+        unquoted = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", unquoted)
+        unquoted = re.sub(r"[*_~`|]+", " ", unquoted)
+
+        for m in re.finditer(r"[A-Za-z0-9]+(?:[-’'][A-Za-z0-9]+)*", unquoted):
+            surface = m.group(0).strip("-’'")
+            if not surface:
+                continue
+            low = surface.lower()
+            if surface[0].islower():
+                has_lowercase.add(low)
+            elif surface[0].isupper():
+                prefix = unquoted[: m.start()].rstrip()
+                if prefix and not prefix.endswith((".", "!", "?", ":", "—", "-")):
+                    has_midsentence_cap.add(low)
+            narration_tokens.append((ln, low))
+
+    proper_nouns = has_midsentence_cap - has_lowercase
+    positions_by_word: dict[str, list[tuple[int, int]]] = {}
+    for idx, (ln, word) in enumerate(narration_tokens):
+        if (
+            len(word) < 4
+            or word.isdigit()
+            or word in TIGHT_ECHO_STOPWORDS
+            or word in excluded_terms
+            or word in proper_nouns
+        ):
+            continue
+        positions_by_word.setdefault(word, []).append((idx, ln))
+
+    candidates: list[dict] = []
+    for word, occ in positions_by_word.items():
+        if len(occ) < 2:
+            continue
+        i = 0
+        while i < len(occ):
+            group = [occ[i]]
+            j = i + 1
+            while j < len(occ) and (occ[j][0] - group[-1][0]) <= window_words:
+                group.append(occ[j])
+                j += 1
+            if len(group) >= 2:
+                candidates.append({
+                    "word": word,
+                    "count": len(group),
+                    "prose_word_span": group[-1][0] - group[0][0],
+                    "lines": [ln for _, ln in group],
+                })
+            i = j if len(group) >= 2 else i + 1
+
+    candidates.sort(key=lambda c: (c["lines"][0], c["prose_word_span"], c["word"]))
+    return candidates
 
 
 def analyze_file(
@@ -441,8 +724,19 @@ def analyze_file(
                     "matches": found_lines,
                 })
 
+    watchlist_single_terms = {
+        term
+        for key in ("distinctive", "workhorse")
+        for family in watchlist[key]
+        for term in family
+        if " " not in term
+    }
     artifact_hits = detect_export_artifacts(raw_text)
     em_dash_hits = detect_em_dashes(raw_text) if no_em_dash else []
+    tight_echo_hits = detect_tight_echo_candidates(cleaned_lines, lines, watchlist_single_terms)
+    filter_hits = detect_filter_candidates(cleaned_lines, lines)
+    adverb_tag_hits = detect_adverbial_dialogue_tags(cleaned_lines, lines)
+    cadence_stats = analyze_sentence_cadence(raw_text)
 
     result = {
         "file": str(file_path),
@@ -451,7 +745,11 @@ def analyze_file(
         "distinctive_repeats": distinctive_repeats,
         "distinctive_all": distinctive_all,
         "workhorse_clusters": cluster_hits,
+        "tight_echo_candidates": tight_echo_hits,
         "phrase_matches": phrase_hits,
+        "filter_candidates": filter_hits,
+        "adverbial_dialogue_tags": adverb_tag_hits,
+        "sentence_cadence": cadence_stats,
         "export_artifacts": artifact_hits,
     }
     if no_em_dash:
@@ -489,8 +787,9 @@ SKIP_GUIDE_STEMS = {"readme", "changelog", "license", "install", "agents", "clau
 
 
 def find_project_root(targets: list[Path]) -> Path:
-    """Locate the active project root from target paths or CWD (works for both local and global skill installs)."""
+    """Locate the active project root from target paths or CWD without climbing into Path.home()."""
     cwd = Path.cwd().resolve()
+    home = Path.home().resolve()
     start_dir = cwd
     for t in targets:
         resolved = t.resolve()
@@ -499,11 +798,13 @@ def find_project_root(targets: list[Path]) -> Path:
             break
 
     for candidate in (start_dir, *start_dir.parents):
-        if any((candidate / marker).exists() for marker in (".git", ".agents", "AGENTS.md", "CLAUDE.md")):
+        if candidate == home or candidate.parent == candidate:
+            break
+        if any((candidate / marker).exists() for marker in (".git", ".agents", "AGENTS.md", "CLAUDE.md", ".fiction-lint.json")):
             return candidate
         if candidate == cwd:
             return cwd
-    return cwd
+    return start_dir
 
 
 def discover_voice_guides(project_root: Path, explicit_guides: list[Path] | None = None) -> list[str]:
@@ -813,6 +1114,15 @@ def main() -> int:
                     f"  - '{item['term']}' x{cl['count']} within {cl['prose_word_span']} prose words "
                     f"(lines: {', '.join(str(x) for x in cl['lines'])})"
                 )
+        echo_hits = res.get("tight_echo_candidates", [])
+        print(f"Candidate Tight-Window Echoes (<={TIGHT_ECHO_WINDOW_WORDS} prose words, outside dialogue): {len(echo_hits)}")
+        if echo_hits:
+            preview = ", ".join(
+                f"'{h['word']}' x{h['count']} ({h['prose_word_span']}w, L{', L'.join(str(x) for x in dict.fromkeys(h['lines']))})"
+                for h in echo_hits[:15]
+            )
+            suffix = f" ... (+{len(echo_hits) - 15} more)" if len(echo_hits) > 15 else ""
+            print(f"  - {preview}{suffix}")
         print(f"Cliché / AI Tic Matches: {len(res['phrase_matches'])}")
         for item in res["phrase_matches"]:
             lns = ", ".join(str(m["line"]) for m in item["matches"])
@@ -821,6 +1131,33 @@ def main() -> int:
         for item in res["export_artifacts"]:
             toks = ", ".join(item["tokens"])
             print(f"  - [{item['kind']}] {toks} (line: {item['line']})")
+        f_hits = res.get("filter_candidates", [])
+        print(f"Candidate Filter Constructions (outside dialogue): {len(f_hits)}")
+        if f_hits:
+            preview = ", ".join(f"'{h['matched']}' (L{h['line']})" for h in f_hits[:12])
+            suffix = f" ... (+{len(f_hits) - 12} more)" if len(f_hits) > 12 else ""
+            print(f"  - {preview}{suffix}")
+        adv_hits = res.get("adverbial_dialogue_tags", [])
+        print(f"Candidate '-ly' Dialogue Tags: {len(adv_hits)}")
+        if adv_hits:
+            preview = ", ".join(f"'{h['tag']}' (L{h['line']})" for h in adv_hits[:12])
+            suffix = f" ... (+{len(adv_hits) - 12} more)" if len(adv_hits) > 12 else ""
+            print(f"  - {preview}{suffix}")
+        cad = res.get("sentence_cadence", {})
+        print(
+            f"Sentence Cadence: {cad.get('sentence_count', 0)} sentences "
+            f"(avg {cad.get('avg_words', 0.0)} words, stdev {cad.get('stdev_words', 0.0)})"
+        )
+        for run in cad.get("monotone_runs", []):
+            print(
+                f"  - [monotone_run] {run['sentence_count']} consecutive similar-length narration sentences "
+                f"(L{run['lines'][0]}-L{run['lines'][1]}, word counts: {run['lengths']})"
+            )
+        for run in cad.get("staccato_runs", []):
+            print(
+                f"  - [staccato_run] {run['sentence_count']} consecutive <=5-word narration sentences "
+                f"(L{run['lines'][0]}-L{run['lines'][1]}, word counts: {run['lengths']})"
+            )
         if effective_no_em_dash:
             em_hits = res.get("em_dash_hits", [])
             total_em = sum(item["count"] for item in em_hits)

@@ -1,6 +1,6 @@
 # Fiction Skills
 
-Read-only editorial skills for fiction writers — pairing **zero-dependency Python 3.9+ scanners** with **voice-aware editorial passes** that never modify your manuscript files.
+Chat-based, read-only editorial skills for fiction writers — delivering plain Markdown reports directly inside your AI chat (no custom UI or separate app) by pairing **zero-dependency Python 3.9+ scanners** with **voice-aware editorial passes** that never modify your manuscript files.
 
 ## Quick Install (`skills.sh`)
 
@@ -11,7 +11,9 @@ npx skills add DavidRWilliamsJr/fiction-skills
 
 Or install a single skill:
 ```bash
+npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-character
 npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-pacing
+npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-voice
 npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
 ```
 
@@ -19,21 +21,25 @@ npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
 
 ## Included Skills
 
-| Skill | Version | Zoom Level | What It Catches | Docs |
+| Skill | Version | Zoom Level | What It Does / Catches | Docs |
 |---|---|---|---|---|
-| **`fiction-pacing`** | `0.1.1` | Scene / beat / paragraph (macro flow) | Double-delivery narrator echoes, backstory stalls, exposition vs. description balance, spatial POV slips, and premature mystery-solving | [README](skills/fiction-pacing/README.md) · [SKILL](skills/fiction-pacing/SKILL.md) |
-| **`fiction-lint`** | `0.7.0` | Word / sentence (micro polish) | Repeated descriptors, close workhorse-word clusters, cross-chapter echoes, clichés, AI phrase tics, em-dashes, and stray export artifacts (`\!`, `\|`) | [README](skills/fiction-lint/README.md) · [SKILL](skills/fiction-lint/SKILL.md) |
+| **`fiction-character`** | `0.3.1` | Pre-drafting / cast design | Standardizes characters via a 15-point behavioral questionnaire, remixes calibration archetypes, checks cast overlap, and exports starter `VOICE_BIBLE.md` cards | [README](skills/fiction-character/README.md) · [SKILL](skills/fiction-character/SKILL.md) |
+| **`fiction-pacing`** | `0.3.1` | Scene / beat / paragraph (macro flow) | Double-delivery narrator echoes, backstory stalls, short-span jargon/spec stacks, exposition vs. description balance, spatial POV slips, and premature mystery-solving | [README](skills/fiction-pacing/README.md) · [SKILL](skills/fiction-pacing/SKILL.md) |
+| **`fiction-voice`** | `0.4.0` | Character / dialogue (voice & register) | Out-of-character dialogue, stress/relaxed register drift, interlocutor mismatches, interiority leaks, and bootstraps a `VOICE_BIBLE.md` | [README](skills/fiction-voice/README.md) · [SKILL](skills/fiction-voice/SKILL.md) |
+| **`fiction-lint`** | `0.9.1` | Word / sentence (micro polish) | Repeated descriptors, close workhorse-word clusters, tight-window local echoes, cross-chapter echoes, clichés, AI phrase tics, em-dashes, and stray export artifacts (`\!`, `\|`) | [README](skills/fiction-lint/README.md) · [SKILL](skills/fiction-lint/SKILL.md) |
 
 ---
 
 ## Recommended Order of Operations
 
-> **Draft → `fiction-pacing` (cut echoes, fix drag/mode) → `fiction-lint` (final word & sentence polish)**
+> **`fiction-character` (design cast) → Draft → `fiction-pacing` (cut echoes, fix drag/mode) → `fiction-voice` (check dialogue & register) → `fiction-lint` (final word & sentence polish)**
 
-1. **Run `fiction-pacing` first** so you don't spend time polishing word clusters inside paragraphs you end up cutting or compressing.
-2. **Run `fiction-lint` second** to sweep both the original draft and any fresh word echoes introduced during your pacing edits.
+1. **Run `fiction-character` before (or between) drafts** to standardize new characters, check cast overlap, and export starter `VOICE_BIBLE.md` cards.
+2. **Run `fiction-pacing` first on drafts** so you don't spend time polishing dialogue or word clusters inside paragraphs you end up cutting or compressing.
+3. **Run `fiction-voice` second** to verify character register, interlocutor shifts, and never-uses — and grow your `VOICE_BIBLE.md` with new verbatim anchor lines.
+4. **Run `fiction-lint` third** to sweep word clusters, clichés, and echoes; it automatically detects your `VOICE_BIBLE.md` to protect deliberate character cadence.
 
-*(Both skills are strictly read-only, require only Python 3.9+ with zero `pip install`, protect deliberate author voice and canon constants, and work best on one `.md` or `.txt` chapter at a time.)*
+*(All four skills are strictly read-only on manuscript files, require zero `pip install`, protect deliberate author voice and canon constants, and work best on plain `.md` or `.txt` files. Optional Plus companion skills — starting with `fiction-scene-coach`, with `fiction-subtext`, `fiction-canon`, and `story-state-auditor` coming soon — are available exclusively on [agensi.io](https://agensi.io).)*
 
 ---
 
@@ -46,13 +52,19 @@ fiction-skills/
 ├── .gitattributes
 ├── .gitignore
 └── skills/
+    ├── fiction-character/
+    │   ├── SKILL.md
+    │   └── references/
     ├── fiction-lint/
     │   ├── SKILL.md
     │   ├── scripts/scan_prose.py
     │   └── references/
-    └── fiction-pacing/
+    ├── fiction-pacing/
+    │   ├── SKILL.md
+    │   ├── scripts/scan_pacing.py
+    │   └── references/
+    └── fiction-voice/
         ├── SKILL.md
-        ├── scripts/scan_pacing.py
         └── references/
 ```
 

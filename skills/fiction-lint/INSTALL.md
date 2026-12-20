@@ -2,13 +2,7 @@
 
 *Human reference documentation only—the AI agent must never modify skill or agent configuration directories at runtime.*
 
-`fiction-lint` requires **Python 3.9+** (standard library only—no `pip install` needed).
-
-## Standard CLI Setup (`skills.sh`)
-
-```bash
-npx skills add DavidRWilliamsJr/fiction-skills --skill fiction-lint
-```
+`fiction-lint` is a chat-based skill requiring **Python 3.9+** (standard library only—no `pip install` or custom UI needed).
 
 ## Supported Agent Discovery Locations (Reference Only)
 
