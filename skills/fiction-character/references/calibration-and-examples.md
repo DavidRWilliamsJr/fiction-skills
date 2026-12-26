@@ -1,6 +1,6 @@
 # Calibration Matrix, Remix Recipes & Worked Examples
 
-Use these reference archetypes to anchor 1–10 scores during Mode 1 (Guided Character Builder) or remix them on the fly during Mode 2 (Archetype Remix & Ideation).
+Use these reference archetypes to anchor 1–10 scores during **Build or Recalibrate a Character** or remix them on the fly during **Remix an Archetype**.
 
 ---
 
@@ -44,7 +44,7 @@ Use these reference archetypes to anchor 1–10 scores during Mode 1 (Guided Cha
 
 ---
 
-## Three Remix Recipes (Mode 2)
+## Three Remix Recipes (Remix an Archetype)
 
 1. **The Slider Inversion:**
    - Take Profile `#01` and invert its top three extreme scores (`Bluntness 10 -> 1`, `Wisdom Style 2 -> 9`, `Trust 2 -> 9`). Keep the Core Motivation (*wants people around them to be self-reliant and safe*) unchanged, and generate a new Written Texture block.
